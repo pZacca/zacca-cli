@@ -91,7 +91,7 @@ ${chalk.bold('Examples:')}
   ${chalk.cyan('$ zacca config')}      ${chalk.gray('Show configuration')}
 
 ${chalk.bold('More info:')}
-  ${chalk.gray('https://github.com/zacca/zacca-cli')}
+  ${chalk.gray('https://github.com/pZacca/zacca-cli')}
 `);
 
 program.parse(process.argv);
