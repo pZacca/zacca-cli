@@ -21,71 +21,74 @@ const program = new Command();
 program
   .name('zacca')
   .description('Personal CLI for alias management and Claude Code project setup')
-  .version(packageJson.version, '-v, --version', 'Show version number');
+  .version(packageJson.version);
 
 // New alias command
 program
-  .option('-n, --new', 'Create a new alias interactively')
-  .action((options) => {
-    if (options.new) {
-      newAlias();
-    }
+  .command('new')
+  .alias('n')
+  .description('Create a new alias interactively')
+  .action(async () => {
+    await newAlias();
   });
 
 // List aliases command
 program
-  .option('-l, --list', 'List all custom aliases')
-  .action((options) => {
-    if (options.list) {
-      listAliases();
-    }
+  .command('list')
+  .alias('l')
+  .description('List all custom aliases')
+  .action(async () => {
+    await listAliases();
   });
 
 // Remove alias command
 program
-  .option('-r, --rm', 'Remove an alias interactively')
-  .action((options) => {
-    if (options.rm) {
-      removeAlias();
-    }
+  .command('rm')
+  .alias('r')
+  .description('Remove an alias interactively')
+  .action(async () => {
+    await removeAlias();
   });
 
 // Edit alias command
 program
-  .option('-e, --edit', 'Edit an alias using fzf interactive menu')
-  .action((options) => {
-    if (options.edit) {
-      editAlias();
-    }
+  .command('edit')
+  .alias('e')
+  .description('Edit an alias using fzf interactive menu')
+  .action(async () => {
+    await editAlias();
   });
 
 // Claude setup command
 program
-  .option('-c, --claude', 'Setup Claude Code configuration in current directory')
-  .action((options) => {
-    if (options.claude) {
-      setupClaude();
-    }
+  .command('claude')
+  .alias('c')
+  .description('Setup Claude Code configuration in current directory')
+  .action(async () => {
+    await setupClaude();
   });
 
 // Config command
 program
   .command('config')
   .description('Show current configuration')
-  .action(() => {
-    showConfig();
+  .action(async () => {
+    await showConfig();
   });
 
 // Custom help
 program.addHelpText('after', `
 
 ${chalk.bold('Examples:')}
-  ${chalk.cyan('$ zacca --new')}        ${chalk.gray('Create a new alias')}
-  ${chalk.cyan('$ zacca -n')}           ${chalk.gray('Create a new alias (short)')}
-  ${chalk.cyan('$ zacca --list')}       ${chalk.gray('List all aliases')}
-  ${chalk.cyan('$ zacca --edit')}       ${chalk.gray('Edit an alias')}
-  ${chalk.cyan('$ zacca --claude')}     ${chalk.gray('Setup Claude config')}
-  ${chalk.cyan('$ zacca config')}       ${chalk.gray('Show configuration')}
+  ${chalk.cyan('$ zacca new')}         ${chalk.gray('Create a new alias')}
+  ${chalk.cyan('$ zacca n')}           ${chalk.gray('Create a new alias (short)')}
+  ${chalk.cyan('$ zacca list')}        ${chalk.gray('List all aliases')}
+  ${chalk.cyan('$ zacca l')}           ${chalk.gray('List all aliases (short)')}
+  ${chalk.cyan('$ zacca edit')}        ${chalk.gray('Edit an alias')}
+  ${chalk.cyan('$ zacca e')}           ${chalk.gray('Edit an alias (short)')}
+  ${chalk.cyan('$ zacca claude')}      ${chalk.gray('Setup Claude config')}
+  ${chalk.cyan('$ zacca c')}           ${chalk.gray('Setup Claude config (short)')}
+  ${chalk.cyan('$ zacca config')}      ${chalk.gray('Show configuration')}
 
 ${chalk.bold('More info:')}
   ${chalk.gray('https://github.com/zacca/zacca-cli')}
@@ -93,7 +96,7 @@ ${chalk.bold('More info:')}
 
 program.parse(process.argv);
 
-// Show help if no arguments provided
+// Show help if no command provided
 if (!process.argv.slice(2).length) {
   program.help();
 }
